@@ -42,6 +42,9 @@ a.g img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#
 // One entry per game folder in games/. Add new games here.
 const GAMES=[
  {dir:'truck-match',name:'Truck Match',about:'Flip cards to find pairs of trucks, diggers and other vehicles.',tags:['Ages 2 to 4','Memory','Stickers']},
+ {dir:'dino-match',name:'Dino-Match',about:'Find the dinosaur that matches the picture as the herd wanders the meadow.',tags:['Ages 2 to 4','Matching','Collections']},
+ {dir:'bug-maze',name:'Ladybug Maze',about:'Guide the ladybug through the maze and out, collecting stars on the way.',tags:['Ages 2 to 4','Mazes','Stars']},
+ {dir:'little-pond',name:'Little Pond',about:'Catch the colored fish the octopus asks for, and spot jellyfish and whales.',tags:['Ages 2 to 4','Colors','Collection']},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=GAMES.map(g=>`<a class="g" href="games/${esc(g.dir)}/index.html"><img src="games/${esc(g.dir)}/thumb.jpg" alt="" loading="lazy"><div class="b"><h2>${esc(g.name)}</h2><p>${esc(g.about)}</p><div class="t">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="play">Play</span></div></a>`).join('');

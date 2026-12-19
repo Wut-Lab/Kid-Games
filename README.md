@@ -8,23 +8,29 @@ Open [`index.html`](index.html) for a page that lists every game, or open a game
 
 | Game | For | What it is |
 | --- | --- | --- |
-| [Truck Match](games/truck-match/) | Toddlers, about 2 to 4 | Flip cards to find pairs of trucks, diggers and other vehicles. Music, sound effects, spoken names, vibration, a sticker book and a grown-up Dad Lock. |
+| [Truck Match](games/truck-match/) | Toddlers, about 2 to 4 | Flip cards to find pairs of trucks, diggers and other vehicles. Music, spoken names, vibration, a sticker book and a Dad Lock. |
+| [Dino-Match](games/dino-match/) | Toddlers, about 2 to 4 | Tap the dinosaur that matches the picture as the herd wanders the meadow. Collections and a Dad Lock. |
+| [Ladybug Maze](games/bug-maze/) | Toddlers, about 2 to 4 | Guide the ladybug out of the maze and collect stars. Collections and a Dad Lock. |
+| [Little Pond](games/little-pond/) | Toddlers, about 2 to 4 | Catch the colored fish the octopus asks for. Jellyfish, Octo-Stars, a collection book and a Dad Lock. |
 
 ## How the repo is laid out
 
 ```
 Kid-Games/
 ├── index.html            Launcher page that links to every game
-├── games/
-│   └── truck-match/      One folder per game
-│       ├── index.html    The game itself
-│       ├── thumb.jpg     Picture shown on the launcher page (960 × 540)
-│       └── README.md     What the game is, how to play, grown-up notes
+├── games/                One folder per game
+│   ├── truck-match/
+│   │   ├── README.md     What the game is, how to play, grown-up notes
+│   │   ├── index.html    The game itself
+│   │   └── thumb.jpg     Picture shown on the launcher page (960 × 540)
+│   ├── dino-match/       Also has css/, js/, assets/, art/ and tools/
+│   ├── bug-maze/         Also has css/ and js/
+│   └── little-pond/
 ├── CLAUDE.md             Notes for Claude when working in this repo
 └── README.md             This file
 ```
 
-Each game lives in its own folder under `games/` and doesn't depend on any other game, so one can be changed, copied or removed without touching the rest.
+Every game folder starts with its own `README.md`, which GitHub shows when you open the folder. Each game lives in its own folder under `games/` and doesn't depend on any other game, so one can be changed, copied or removed without touching the rest.
 
 ## Playing
 
