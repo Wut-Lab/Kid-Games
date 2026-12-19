@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7fd0ff">
+  <meta name="description" content="Dino-Match: a bubbly dinosaur matching game for little kids.">
+  <title>Dino-Match</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Main menu -->
+    <section id="screen-menu" class="screen active" aria-label="Main menu">
+      <div class="scene" id="menu-scene"></div>
+      <div class="menu-center">
+        <h1 class="logo" id="logo" aria-label="Dino-Match">Dino-Match</h1>
+        <button id="btn-play" class="btn btn-play">Play!</button>
+        <button id="btn-collections" class="btn btn-collections">Collections</button>
+        <div class="badge" id="games-badge">
+          <span class="badge-icon" aria-hidden="true">🏆</span>
+          <span>Games won</span>
+          <strong id="games-count">0</strong>
+        </div>
+        <button id="btn-credits" class="btn btn-small btn-credits">Credits</button>
+      </div>
+      <div class="menu-dinos" id="menu-dinos" aria-hidden="true"></div>
+
+      <div id="collections" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="coll-title">
+        <div class="credits-card coll-card">
+          <button id="btn-coll-close" class="icon-btn credits-close" aria-label="Close collections">✕</button>
+          <h2 id="coll-title">Collections</h2>
+          <div id="coll-tabs" class="coll-tabs" role="tablist" aria-label="Collections"></div>
+          <div id="coll-panel" class="coll-panel" role="tabpanel"></div>
+          <button id="btn-coll-back" class="btn btn-play credits-back">Back</button>
+        </div>
+      </div>
+
+      <div id="credits" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+        <div class="credits-card">
+          <button id="btn-credits-close" class="icon-btn credits-close" aria-label="Close credits">✕</button>
+          <h2 id="credits-title">Credits</h2>
+          <p class="credits-intro">
+            Dinosaur art from <a href="https://openclipart.org" target="_blank" rel="noopener">Openclipart</a>,
+            released into the public domain (CC0). Thank you, artists!
+          </p>
+          <ul class="credits-list" id="credits-list"></ul>
+          <div class="credits-more">
+            <p>Cartoon style based on Lemmling's cartoon animals.</p>
+            <p>Font: <a href="https://fonts.google.com/specimen/Fredoka" target="_blank" rel="noopener">Fredoka</a>
+              by Milena Brandão (SIL Open Font License).</p>
+            <p>Music, sounds and voice are made live by your browser.</p>
+          </div>
+          <button id="btn-credits-back" class="btn btn-play credits-back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gameplay -->
+    <section id="screen-game" class="screen" aria-label="Game">
+      <header class="game-bar">
+        <button id="btn-home" class="icon-btn" aria-label="Back to menu">🏠</button>
+        <div id="progress" class="progress" role="status"></div>
+      </header>
+      <div class="game-main">
+        <aside class="target-panel">
+          <div class="target-card" id="target-card">
+            <div class="target-label" id="target-label">Find me!</div>
+            <div class="target-pic" id="target-pic"></div>
+            <div class="target-name" id="target-name">&nbsp;</div>
+          </div>
+        </aside>
+        <div class="field" id="field">
+          <div class="scene" id="field-scene"></div>
+        </div>
+      </div>
+
+      <div id="win" class="overlay hidden" role="dialog" aria-label="You won!">
+        <div class="confetti" id="confetti"></div>
+        <div class="win-card">
+          <div class="win-trophy" aria-hidden="true">🏆</div>
+          <h2>Hooray!</h2>
+          <p>You found all the dinos!</p>
+          <div class="badge"><span>Games won</span> <strong id="win-count">0</strong></div>
+          <div class="win-buttons">
+            <button id="btn-again" class="btn btn-play">Play again</button>
+            <button id="btn-menu" class="btn btn-small">Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button id="btn-fullscreen" class="icon-btn fs-btn" aria-label="Full screen"></button>
+    <button id="btn-sound" class="sound-btn" aria-haspopup="dialog"><span id="sound-icon" aria-hidden="true">🔊</span> Sound</button>
+
+    <!-- All Sounds menu: a volume slider and mute button for each kind of sound -->
+    <div id="sound-menu" class="overlay hidden top-overlay" role="dialog" aria-modal="true" aria-labelledby="sound-title">
+      <div class="pad-card sound-card">
+        <h2 id="sound-title">All Sounds</h2>
+        <div id="sound-rows" class="sound-rows"></div>
+        <button id="sound-done" class="btn btn-play">Done</button>
+      </div>
+    </div>
+
+    <!-- Full screen options (grown-up choice) -->
+    <div id="fs-menu" class="overlay hidden top-overlay" role="dialog" aria-modal="true" aria-labelledby="fs-title">
+      <div class="pad-card">
+        <h2 id="fs-title">Full screen</h2>
+        <p class="pad-text">Dad Lock keeps little hands in the game: leaving full screen needs a grown-up PIN.</p>
+        <div class="fs-choices">
+          <button id="fs-locked" class="btn btn-play">🔒 Full screen + Dad Lock</button>
+          <button id="fs-plain" class="btn btn-small">Just full screen</button>
+          <button id="fs-cancel" class="link-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIN keypad / lock screen -->
+    <div id="pad" class="overlay hidden top-overlay" role="dialog" aria-modal="true" aria-labelledby="pad-title">
+      <div class="pad-card">
+        <h2 id="pad-title">Grown-ups only</h2>
+        <p id="pad-msg" class="pad-text" aria-live="polite"></p>
+        <div id="pad-dots" class="pad-dots"></div>
+        <div id="pad-keys" class="pad-keys"></div>
+        <div class="pad-actions">
+          <button id="pad-resume" class="btn btn-play">Back to full screen</button>
+          <button id="pad-cancel" class="btn btn-small">Cancel</button>
+          <button id="pad-forgot" class="link-btn">Forgot PIN?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dino-art.js"></script>
+  <script src="js/dinos.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/stamps.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/dadlock.js"></script>
+  <script src="js/collections.js"></script>
+  <script src="js/soundmenu.js"></script>
+  <script src="js/huts.js"></script>
+  <script src="js/menudinos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

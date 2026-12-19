@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kid Games</title>
+<meta name="description" content="A shelf of simple browser games for young kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky1:light-dark(#4fb9ff,#0a1a36);--sky2:light-dark(#c4ecff,#2a4a78);--ink:light-dark(#11305a,#f4f7ff);--card:light-dark(#fff,#1d3459);--sub:light-dark(#4b6382,#b9c8e0)}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:linear-gradient(var(--sky1),var(--sky2)) fixed}
+body{margin:0;color:var(--ink);font:17px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+header,main{max-width:1100px;margin:0 auto}
+h1{margin:12px 0 6px;font-size:clamp(44px,9vw,76px);line-height:1;font-weight:700}
+h1 span{display:inline-block;color:var(--c);text-shadow:0 .06em 0 #11305a,0 .1em .1em rgba(0,0,0,.25)}
+header p{margin:0 0 28px;font-size:19px;color:var(--sub)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+a.g{display:flex;flex-direction:column;background:var(--card);color:inherit;text-decoration:none;border-radius:26px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.14),0 16px 30px rgba(0,0,0,.15);transition:transform .15s}
+a.g:hover{transform:translateY(-4px)}
+a.g:active{transform:translateY(3px)}
+a.g:focus-visible{outline:4px solid #ff8c1a;outline-offset:4px}
+a.g img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#bfe6ff}
+.b{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.b h2{margin:0;font-size:28px;line-height:1.1}
+.b p{margin:0;color:var(--sub)}
+.t{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.t span{background:#ffe9a8;color:#11305a;border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700}
+.play{align-self:flex-start;margin-top:6px;background:linear-gradient(#ffa64a,#ff7a1a);color:#fff;font-weight:700;font-size:20px;border-radius:99px;padding:8px 26px;box-shadow:0 5px 0 #b94a00}
+@media (prefers-reduced-motion:reduce){a.g{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="logo" aria-label="Kid Games">Kid Games</h1>
+<p>Simple games for little hands. Pick one to play.</p>
+</header>
+<main><div id="list"></div></main>
+<script>
+{
+// One entry per game folder in games/. Add new games here.
+const GAMES=[
+ {dir:'truck-match',name:'Truck Match',about:'Flip cards to find pairs of trucks, diggers and other vehicles.',tags:['Ages 2 to 4','Memory','Stickers']},
+ {dir:'dino-match',name:'Dino-Match',about:'Find the dinosaur that matches the picture as the herd wanders the meadow.',tags:['Ages 2 to 4','Matching','Collections']},
+ {dir:'bug-maze',name:'Ladybug Maze',about:'Guide the ladybug through the maze and out, collecting stars on the way.',tags:['Ages 2 to 4','Mazes','Stars']},
+ {dir:'little-pond',name:'Little Pond',about:'Catch the colored fish the octopus asks for, and spot jellyfish and whales.',tags:['Ages 2 to 4','Colors','Collection']},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=GAMES.map(g=>`<a class="g" href="games/${esc(g.dir)}/index.html"><img src="games/${esc(g.dir)}/thumb.jpg" alt="" loading="lazy"><div class="b"><h2>${esc(g.name)}</h2><p>${esc(g.about)}</p><div class="t">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="play">Play</span></div></a>`).join('');
+const C=['#ffc61a','#ff8c1a','#e63b2e','#ff6fae','#3fae49','#13b3b0','#2f7de1','#7d55e8'];
+const h=document.getElementById('logo');h.innerHTML=[...h.textContent].map((ch,i)=>ch===' '?' ':`<span aria-hidden="true" style="--c:${C[i%C.length]}">${ch}</span>`).join('');
+}
+</script>
+</body>
+</html>
