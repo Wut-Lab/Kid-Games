@@ -1,8 +1,8 @@
-# Kid-Games
+# Kid Games
 
 A bunch of simple, AI generated games made for kids. Every game runs in a web browser on a computer, tablet or phone, in either orientation, with nothing to install.
 
-Open [`index.html`](index.html) for a page that lists every game, or open a game's own `index.html` directly.
+## <a href="https://wut-lab.github.io/Kid-Games">Launcher to Play</a>
 
 ## Games
 
